@@ -24,6 +24,7 @@
   home.file.".claude/skills/thermo-nuclear-code-quality-review".source = ../configs/claude/skills/thermo-nuclear-code-quality-review;
   home.file.".claude/skills/zoom-out".source = ../configs/claude/skills/zoom-out;
   home.file.".claude/skills/chrome-cdp".source = ../configs/claude/skills/chrome-cdp;
+  home.file.".claude/skills/software-factory".source = ../configs/claude/skills/software-factory;
 
   # Skills from https://github.com/dmmulroy/skills
   home.file.".claude/skills/bro".source = ../configs/claude/skills/bro;
