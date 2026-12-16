@@ -1,6 +1,6 @@
 ---
 name: work
-description: Optionally set up a git worktree for a repo in ~/Documents/Github, branch off origin/main, research context, then plan and implement together with the user.
+description: Optionally set up a git worktree for a repo, branch off origin/main, research context, then plan and implement together with the user.
 user_invocable: true
 argument_description: "<yes|no> <repo> <context description>"
 ---
@@ -16,7 +16,7 @@ The invocation is: `/work <yes|no> <repo> <context description>`
 - The first argument is the **worktree flag**:
   - `yes` → create a new worktree (Stage 1).
   - `no` (or omitted) → do NOT create a worktree. Work from the repo's main directory, or — if the current working directory is already inside the target repo (including an existing worktree) — stay where you are. Skip Stage 1.
-- The next argument is the **repo name** (a directory under `/Users/matt/Documents/Github/`). When the flag is `no` and you are already inside the repo, the repo name may be omitted — infer it from the current working directory.
+- The next argument is the **repo name** (a directory under `<repos-dir>`: the parent of the current repo's main checkout, or the current directory when outside a repo; ask if the repo isn't there). When the flag is `no` and you are already inside the repo, the repo name may be omitted — infer it from the current working directory.
 - Everything after it is the **context** — a description of the work to be done.
 
 Examples:
@@ -30,7 +30,7 @@ Examples:
    - If it is `yes` → proceed to **Stage 1** to create a worktree.
    - If it is `no`, or there is no flag → **skip Stage 1**. Determine the working directory:
      - If the current working directory is already inside the target repo (a clone or a worktree), **stay there**.
-     - Otherwise, `cd` into the repo's main directory at `/Users/matt/Documents/Github/<repo>`.
+     - Otherwise, `cd` into the repo's main directory at `<repos-dir>/<repo>`.
    - Then go straight to **Stage 2: Research**.
 
 ## Stage 1: Set up the worktree (only when flag is `yes`)
@@ -44,19 +44,19 @@ Examples:
 3. **Slugify the context** into a branch-friendly name: lowercase, spaces to hyphens, strip special chars, truncate to ~50 chars. Example: "add retry logic to the MCP client" → `add-retry-logic-to-the-mcp-client`
 4. **Derive names:**
    - Branch: `<prefix><slug>` (e.g. `feat/add-retry-logic-to-the-mcp-client`)
-   - Worktree directory: `/Users/matt/Documents/Github/<repo>-<slug>` (e.g. `my-app-add-retry-logic-to-the-mcp-client`)
+   - Worktree directory: `<repos-dir>/<repo>-<slug>` (e.g. `my-app-add-retry-logic-to-the-mcp-client`)
 5. **Fetch latest from remote:**
    ```bash
-   cd /Users/matt/Documents/Github/<repo>
+   cd <repos-dir>/<repo>
    git fetch origin
    ```
    If `origin` doesn't exist, try `upstream`. Use whichever remote has a `main` branch (check for `main` first, then `master`).
 6. **Create the worktree:**
    ```bash
-   git worktree add -b <branch> /Users/matt/Documents/Github/<worktree-dir> <remote>/main
+   git worktree add -b <branch> <repos-dir>/<worktree-dir> <remote>/main
    ```
 7. **Confirm** by printing the worktree path and branch name.
-8. **Update memory.** Add the new worktree to the worktrees section in `/Users/matt/.claude/projects/-Users-matt-Documents-Github/memory/MEMORY.md` so future conversations know about it. Also create/update the relevant memory file if the project context warrants it.
+8. **Update memory.** Add the new worktree to the worktrees section in your memory, if you have one, so future conversations know about it. Also create/update the relevant memory file if the project context warrants it.
 
 ## Stage 2: Research
 
