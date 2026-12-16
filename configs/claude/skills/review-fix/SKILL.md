@@ -1,13 +1,13 @@
 ---
 name: review-fix
-description: Fetch PR/MR review comments (GitHub or GitLab), plan fixes, get Codex review, then implement, verify, commit and push.
+description: Fetch PR/MR review comments (GitHub or GitLab), plan fixes, then implement, verify, commit and push.
 user_invocable: true
 argument_description: "[PR/MR number] — optional, auto-detects from current branch if omitted"
 ---
 
-# Review Fix — Fetch Comments, Plan, Review, Implement, Ship
+# Review Fix — Fetch Comments, Plan, Implement, Ship
 
-Fetches unresolved review comments from a GitHub PR or GitLab MR, builds a fix plan, sends it through Codex review, presents it to the user for approval, implements the fixes, verifies everything passes, and commits+pushes.
+Fetches unresolved review comments from a GitHub PR or GitLab MR, builds a fix plan, presents it to the user for approval, implements the fixes, verifies everything passes, and commits+pushes.
 
 ## Arguments
 
@@ -107,29 +107,23 @@ If there are no unresolved comments, inform the user and stop.
    ### 2. ...
    ```
 
-## Stage 3: Codex Review
+## Stage 3: User Approval
 
-1. **Invoke the `/codex-review` skill** to send the fix plan through OpenCode/Codex for review.
-2. Revise the plan based on Codex feedback (the codex-review skill handles the iteration loop).
-3. Once Codex approves, proceed to Stage 4.
-
-## Stage 4: User Approval
-
-1. **Present the final reviewed plan** to the user with all revisions incorporated.
+1. **Present the plan** to the user.
 2. **Ask for explicit approval** before implementing:
    ```
-   The plan has been reviewed by Codex and is ready for implementation.
+   The plan is ready for implementation.
    Shall I proceed with these changes?
    ```
-3. **Do NOT proceed** without user approval. If the user wants changes, revise the plan and optionally re-run Codex review.
+3. **Do NOT proceed** without user approval. If the user wants changes, revise the plan.
 
-## Stage 5: Implement
+## Stage 4: Implement
 
 1. **Make the changes** according to the approved plan.
 2. Work through each fix systematically, one comment at a time.
 3. After all changes are made, briefly summarize what was done.
 
-## Stage 6: Verify
+## Stage 5: Verify
 
 Run all verification scripts. Check `package.json` for available scripts and run whichever of these exist:
 
@@ -146,7 +140,7 @@ npm run test 2>&1
 - Iterate until all checks pass.
 - If a check doesn't exist in package.json, skip it silently.
 
-## Stage 7: Commit & Push
+## Stage 6: Commit & Push
 
 1. **Stage all changed files** (only files you modified, not unrelated changes):
    ```bash
@@ -174,9 +168,8 @@ npm run test 2>&1
 ## Rules
 
 - **Always filter out bot comments** — only address human reviewer feedback
-- **Never skip Stage 4** — user must approve before implementation
+- **Never skip Stage 3** — user must approve before implementation
 - **One commit** — all fixes go in a single commit, not one per comment
 - **Don't over-fix** — only address what reviewers asked for, don't refactor surrounding code
-- **If Codex review is unavailable** (opencode not installed), skip Stage 3 and go straight to user approval with a note that Codex review was skipped
 - **Respect the existing codebase patterns** — match the style, conventions, and patterns already in use
 - **If a reviewer comment is ambiguous**, note the ambiguity in the plan and ask the user for clarification before implementing
