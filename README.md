@@ -1,6 +1,6 @@
 # Skills
 
-The agent skills I like and use, one folder each under `skills/`.
+The agent skills I like and use, one folder each under `configs/claude/skills/`.
 
 | Skill | What it does | From |
 |---|---|---|
@@ -31,5 +31,5 @@ Skills from other people keep their `SOURCE.md` with the upstream link and revis
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -sfn "$PWD"/skills/* ~/.claude/skills/
+ln -sfn "$PWD"/configs/claude/skills/* ~/.claude/skills/
 ```
