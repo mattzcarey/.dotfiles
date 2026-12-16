@@ -1,6 +1,0 @@
-result
-.direnv
-.wrangler
-
-# Build artifacts
-*.tsbuildinfo

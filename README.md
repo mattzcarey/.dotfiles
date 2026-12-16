@@ -1,52 +1,39 @@
-# dotfiles
+# Skills
 
-My dev environment managed with [Nix](https://nixos.org/) + [home-manager](https://github.com/nix-community/home-manager).
+The agent skills I like and use, one folder each under `skills/`.
 
-## What's in here
+| Skill | What it does | From |
+|---|---|---|
+| `bro` | Restates the last message in plain language | Dillon Mulroy |
+| `chrome-cdp` | Inspects and drives a page open in local Chrome | Petr Baudis |
+| `codex-review` | Sends a plan to a second model through OpenCode and revises it until approved | |
+| `coding-standards` | Correct-by-construction TypeScript standards | Dillon Mulroy, adapted |
+| `curl` | Sets a fixed user agent for web requests | |
+| `diagnose` | Disciplined loop for hard bugs and performance regressions | Matt Pocock |
+| `domain-modeling` | Builds a project's glossary and decision records | Matt Pocock, adapted |
+| `effect-service-design` | Designs and audits Effect services | Dillon Mulroy |
+| `grill-me` | Starts `grilling` on a plan or design | Matt Pocock, adapted |
+| `grill-with-docs` | Grills a plan against the project's docs, and updates them | Matt Pocock |
+| `grilling` | Interviews you until a plan holds up | Matt Pocock, adapted |
+| `improve-codebase-architecture` | Finds shallow modules worth deepening | Matt Pocock |
+| `install-anti-slop` | Installs the anti-slop Oxlint rules in a repo | Dillon Mulroy |
+| `product-description` | Documents a product's behaviour from the user's side | Steve Ruiz |
+| `prototype` | Builds a throwaway prototype to answer a design question | Matt Pocock |
+| `review-fix` | Turns review comments on a PR or MR into a plan, fixes and a push | |
+| `software-factory` | Runs a large change as a swarm of agents under one lead | |
+| `tdd` | Red-green-refactor loop | Matt Pocock |
+| `tech-spec` | Writes a typed call-stack architecture handoff | Dillon Mulroy |
+| `thermo-nuclear-code-quality-review` | Extremely strict maintainability review | Cursor |
+| `unslop` | Cuts AI tells from writing | Lauren Tan |
+| `work` | Research, plan and implement, with an optional worktree | |
+| `writing-pr` | Writes PR titles and bodies | Luke Parker |
+| `zoom-out` | Maps the modules around unfamiliar code | Matt Pocock |
 
-| Module | What it manages |
-|---|---|
-| `shell.nix` | zsh, oh-my-zsh (robbyrussell), aliases, PATH setup (bun, pnpm, fnm, zig, opencode, claude) |
-| `git.nix` | Git user config |
-| `editors.nix` | VS Code, Cursor, and Zed settings |
-| `claude.nix` | [Claude Code](https://cli.anthropic.com) settings, pre-tool-use hooks, custom commands |
-| `pi.nix` | [Pi](https://github.com/nichochar/pi) agent settings + opencode-cloudflare extension |
-| `herdr.nix` | [herdr](https://herdr.dev) config and a `herder` alias for the binary |
-| `hex.nix` | [Hex](https://github.com/anomalyco/hex) dictation settings |
-| `packages.nix` | Nix-managed packages (empty by default — tools installed via brew/fnm/standalone) |
+Skills from other people keep their `SOURCE.md` with the upstream link and revision, and their `LICENSE` where there is one.
 
-## Prerequisites
-
-- macOS (aarch64-darwin)
-- [Determinate Nix](https://determinate.systems/nix-installer/)
-
-## Setup
-
-```bash
-# Clone
-git clone https://github.com/mattzcarey/.dotfiles.git ~/Documents/Github/.dotfiles
-cd ~/Documents/Github/.dotfiles
-
-# Apply
-nix run home-manager -- switch --flake .#matt
-```
-
-## Apps installed outside Nix
-
-These need installing before `switch`. Their modules only link config.
+## Use them in Claude Code
 
 ```bash
-# herdr, then its agent integrations
-curl -fsSL https://herdr.dev/install.sh | sh
-for agent in pi claude opencode cursor; do herdr integration install "$agent"; done
-
-# Hex
-brew install --cask anomalyco/tap/hex
+mkdir -p ~/.claude/skills
+ln -sfn "$PWD"/skills/* ~/.claude/skills/
 ```
-
-## After making changes
-
-```bash
-home-manager switch --flake .#matt
-```
-
